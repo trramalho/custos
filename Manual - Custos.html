@@ -1,0 +1,308 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treinamento Módulo Custos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            font-family: 'Ubuntu', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            color: #E0E0E0;
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        h1 {
+            color: darkorange;
+            border-bottom: 2px solid darkorange;
+            padding-bottom: 10px;
+            text-align: center;
+            font-weight: 700;
+        }
+        .directory {
+            cursor: pointer;
+            color: darkorange;
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+            font-weight: 700;
+        }
+        .directory::before {
+            content: "+";
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        .directory.open::before {
+            content: "-";
+        }
+        .content {
+            display: none;
+            padding-left: 20px;
+            font-weight: 300;
+            color: yellow;
+        }
+        .directory.open + .content {
+            display: block;
+        }
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        ul li {
+            margin-bottom: 10px;
+        }
+        ul li.indent {
+            padding-left: 20px;
+        }
+        table {
+            width: 100%;
+            margin-bottom: 20px;
+            border-collapse: collapse;
+        }
+        th {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: darkorange;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: 700;
+            text-align: left;
+            transition: background-color 0.3s ease;
+        }
+        th:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+        a {
+            color: lightblue;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Treinamento Módulo Custos</h1>
+
+        <table>
+            <tr>
+                <th onclick="toggleDirectory(this)">Introdução</th>
+            </tr>
+        </table>
+        <div class="content">
+            <p>O módulo "Custos" é utilizado para calcular os custos do seu escritório com cada cliente. Ele integra-se com outros módulos do sistema Contábil, como o módulo de Honorários e Folha. Dependendo do seu contrato (Contabil Premium ou Contabil Plus), você poderá utilizar este módulo sem custo adicional ou adquirir o módulo separadamente.</p>
+			
+			<font color="#FBFBEF">RECEITA - CUSTO = (SUPERÁVIT/DÉFICIT)</font>
+			
+        </div>
+
+        <table>
+            <tr>
+                <th onclick="toggleDirectory(this)">Ativar o Onvio Dentro dos Usuários do Sistema</th>
+            </tr>
+        </table>
+        <div class="content">
+            <ul>
+                <li>📂 //Controle/Permissões/Usuários, aba //Geral</li><br>
+                <li class="indent">&#9989; Selecionar o usuário GERENTE</li>
+                <li class="indent">&#9989; Marcar a opção "Utiliza Onvio"</li>
+                <li class="indent">&#9989; Informar e-mail e senha</li>
+                <li class="indent">&#9989; Marcar a opção "Utiliza portal do cliente (Se necessário)"</li>
+                <li class="indent">&#9940; Fazer este passo para todos os usuários que vão utilizar o módulo Custos</li>
+            </ul>
+        </div>
+
+        <table>
+            <tr>
+                <th onclick="toggleDirectory(this)">Ativar o Módulo Custos Dentro do Sistema para o Escritório</th>
+            </tr>
+        </table>
+        <div class="content">
+            <ul>
+                <li>📂 //Controle/Empresas</li><br>
+                <li class="indent">&#9989; Clicar em [ Módulos ]</li>
+                <li class="indent">&#9989; Aba //Onvio</li>
+                <li class="indent">&#9989; Marcar a opção "Custos"</li>
+                <li class="indent">&#9940; (Realizar este passo com atenção, apenas para a empresa do Escritório)</li>
+            </ul>
+        </div>
+
+        <table>
+            <tr>
+                <th onclick="toggleDirectory(this)">Iniciar o Agente de Comunicação</th>
+            </tr>
+        </table>
+        <div class="content">
+            <ul>
+                <li>&#9940; O Agente de comunicação deve estar iniciado no servidor e nas estações</li>
+            </ul>
+        </div>
+
+        <table>
+            <tr>
+                <th onclick="toggleDirectory(this)">Cadastrar os Itens para Controle de Custos</th>
+            </tr>
+        </table>
+        <div class="content">
+            <ul>
+                <li>OBS: Alguns itens já vêm cadastrados como padrão</li><br>
+                <li>&#9940; Dentro do Sistema</li><br>
+                <li class="indent">📂 //Arquivos/Itens para controle de custos</li><br>
+                <li class="indent">&#9989; Clique em [ Listagem ]</li>
+                <li class="indent">&#9989; Clique em [ Buscar ]</li>
+                <li class="indent">&#9989; (Lista os itens que vão enviar os valores para calcular os custos)</li>
+                <li class="indent">&#9989; Se necessário cadastrar novo</li>
+                <li class="indent">&#9989; Clicar em [ Novo ]</li>
+                <li class="indent">&#9989; Informar a descrição</li>
+                <li class="indent">&#9989; Selecionar a forma de lançar os valores (Contabilidade / Folha)</li>
+                <li class="indent">&#9989; Dependendo do valor selecionado</li>
+                <li class="indent">&#9989; Clicar em [ Incluir ]</li>
+                <li class="indent">&#9989; (Inserir a conta ou a rubrica para levar os valores para calcular dentro do módulo Custos)</li>
+            </ul><br>
+            <p>&#9940; Link: <a href="https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=6646" target="_blank">https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=6646</a></p>
+        </div>
+
+        <table>
+            <tr>
+                <th onclick="toggleDirectory(this)">Origem de Cada Item do Módulo Custos</th>
+            </tr>
+        </table>
+        <div class="content">
+            <p>Link: <a href="https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=6647" target="_blank">https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=6647</a></p>
+        </div>
+
+        <table>
+            <tr>
+                <th onclick="toggleDirectory(this)">Enviar os Valores do Sistema para o Módulo Custos</th>
+            </tr>
+        </table>
+        <div class="content">
+            <ul>
+                <li>📂 //Processos/Custo do Escritório</li><br>
+                <li class="indent">&#9989; Informar a competência</li>
+                <li class="indent">&#9989; [ Processar ]</li>
+                <li class="indent">&#9989; Clique em [ Sim ] para visualizar os cálculos</li>
+                <li class="indent">&#9989; (Demonstra o espelho do que vai para o módulo Custos)</li>
+            </ul><br>
+            <p>&#9940; Link: <a href="https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=6648" target="_blank">https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=6648</a></p>
+        </div>
+
+        <table>
+            <tr>
+                <th onclick="toggleDirectory(this)">Criação dos Modelos de Cálculos Dentro do Onvio</th>
+            </tr>
+        </table>
+        <div class="content">
+            <ul>
+                <li>Acessar o Onvio Gestão</li><br>
+                <li class="indent">📂 //Configuração/Cálculo de custos</li><br>
+                <li class="indent">&#9989; Clicar em [ Adicionar ]</li>
+                <li class="indent">&#9989; Aba //Geral, informar o código e o modelo</li>
+                <li class="indent">&#9989; Aba //Planilha, clicar em [ +Inserir Coluna ]</li>
+                <li class="indent">&#9989; Informar o nome da Coluna. Ex: "Custos"</li>
+                <li class="indent">&#9989; Clicar no botão [ Editar ]</li>
+                <li class="indent">&#9989; No campo "Classificação da coluna" selecionar "Custo"</li>
+                <li class="indent">&#9989; Clicar sobre os campos em verde para inserir no quadro da expressão</li>
+                <li class="indent">&#9989; Em "Insira um operador" inserir os operadores</li>
+                <li class="indent">&#9989; Clique em "Insira valor" para inserir um valor para a expressão</li>
+                <li class="indent">&#9989; Clique em [ Salvar ]</li>
+                <li class="indent">&#9989; Inserir demais colunas usando a mesma lógica</li>
+                <li class="indent">&#9989; (Não esquecer de inserir a coluna "Resultado")</li>
+                <li class="indent">&#9989; Após preenchida a fórmula de cálculo</li>
+                <li class="indent">&#9989; Vincular os clientes no cálculo</li>
+                <li class="indent">&#9989; Clicar na aba //Clientes</li>
+                <li class="indent">&#9989; Clicar em [+ Adicionar ]</li>
+                <li class="indent">&#9989; Marcar o cliente e salvar</li><br>
+				
+				<li class="indent">&#9940; No escopo do cadastro do cálculo de custos, sempre deve seguir a lógica: CUSTO - RECEITA/OUTROS - RESULTADO</li>
+				
+            </ul><br>
+            <p>&#9940; Link: <a href="https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=6655" target="_blank">https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=6655</a></p>
+        </div>
+
+        <table>
+            <tr>
+                <th onclick="toggleDirectory(this)">Realizando o Cálculo dos Custos</th>
+            </tr>
+        </table>
+        <div class="content">
+            <ul>
+                <li>Dentro do Onvio Gestão</li><br>
+                <li class="indent">📂 Aba //Custos</li>
+                <li class="indent">&#9989; Clicar em "Calcular Custos"</li>
+                <li class="indent">&#9989; Selecionar o modelo de cálculo</li>
+                <li class="indent">&#9989; Informar a competência</li>
+                <li class="indent">&#9989; Clicar em [ Calcular ]</li>
+            </ul><br>
+            <p>&#9940; Link: <a href="https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=6652" target="_blank">https://suporte.dominioatendimento.com/central/faces/solucao.html?codigo=6652</a></p>
+            <p>&#9940; OBS: Após realizado o cálculo dos custos uma notificação vai chegar no Onvio Gestão para acessar o cálculo</p>
+        </div>
+
+        <table>
+            <tr>
+                <th onclick="toggleDirectory(this)">Visualizar os Cálculos dos Custos</th>
+            </tr>
+        </table>
+        <div class="content">
+            <ul>
+                <li>📂 Aba //Visualizar Cálculos</li><br>
+                <li class="indent">&#9989; Selecionar o modelo do cálculo</li>
+                <li class="indent">&#9989; Informar a competência</li>
+                <li class="indent">&#9989; Clicar em [ Atualizar ]</li>
+            </ul>
+        </div>
+
+        <table>
+            <tr>
+                <th onclick="toggleDirectory(this)">Visualizar os Custos Calculados por Dashboards</th>
+            </tr>
+        </table>
+        <div class="content">
+            <ul>
+                <li>📂 Clicar na aba //Dashboard</li><br>
+                <li class="indent">&#9989; Selecionar o modelo de cálculo de custos</li>
+                <li class="indent">&#9989; Informar a competência</li>
+                <li class="indent">&#9989; Atualizar</li>
+            </ul>
+            <p>&#9940; OBS: Neste item é possível visualizar a porcentagem de clientes superavitários e deficitários. Clique em "Detalhes" para ver os valores detalhadamente por competência.</p>
+        </div>
+
+        <table>
+            <tr>
+                <th onclick="toggleDirectory(this)">Para Alterar um Modelo de Cálculo de Custos</th>
+            </tr>
+        </table>
+        <div class="content">
+            <ul>
+                <li>Acessar o Onvio Gestão</li><br>
+                <li class="indent">📂 Aba //Configuração/Cálculo de custos</li><br>
+                <li class="indent">&#9989; Clicar no botão "Edição" do modelo desejado</li>
+                <li class="indent">&#9989; Realizar as alterações necessárias</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function toggleDirectory(element) {
+            element.classList.toggle("open");
+            let content = element.closest("table").nextElementSibling;
+            if (content.style.display === "block") {
+                content.style.display = "none";
+            } else {
+                content.style.display = "block";
+            }
+        }
+    </script>
+
+</body>
+</html>
